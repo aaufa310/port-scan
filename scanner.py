@@ -1,8 +1,16 @@
 
-import socket
 import ipaddress
+import socket
 
-def scan_ports(target, ports):
+
+def get_service_name(port, protocol="tcp"):
+    try:
+        return socket.getservbyport(port, protocol)
+    except OSError:
+        return "unknown"
+
+
+def scan_ports(target, ports, timeout=1):
     # Batasi target ke localhost untuk latihan.
     ip = ipaddress.ip_address(target)
 
@@ -12,8 +20,9 @@ def scan_ports(target, ports):
     results = []
 
     for port in ports:
+        service = get_service_name(port)
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.settimeout(1)
+        sock.settimeout(timeout)
 
         try:
             sock.connect((target, port))
@@ -25,7 +34,18 @@ def scan_ports(target, ports):
 
         results.append({
             "port": port,
-            "status": status
+            "service": service,
+            "status": status,
         })
 
     return results
+
+
+def format_scan_table(results):
+    header = f"{'PORT':<8} {'SERVICE':<16} {'STATUS'}"
+    separator = "-" * 46
+    rows = [
+        f"{item['port']:<8} {item['service']:<16} {item['status']}"
+        for item in results
+    ]
+    return "\n".join([header, separator, *rows])
