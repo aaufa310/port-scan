@@ -16,5 +16,5 @@ def count_status(results):
         else:
             closed_count += 1
         
-        return open_count, closed_count
+    return open_count, closed_count
     
