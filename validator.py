@@ -1,5 +1,5 @@
 import ipaddress
-# Modul validasi input IPv4 dan port
+# Modul validasi input IPv4 dan 
 def input_dan_validasi_ip():
     """Meminta input alamat IPv4 dan memvalidasi formatnya."""
     while True:

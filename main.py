@@ -1,10 +1,10 @@
 from scanner import scan_ports, format_scan_table
-
+from validator import input_dan_validasi_ip
 print("===============================")
 print("      PYTHON PORT SCANNER")
 print("===============================")
 
-target = input("Masukkan target (default localhost): ").strip() or "127.0.0.1"
+target = input_dan_validasi_ip()
 ports_input = input("Masukkan port (contoh 22,80,443): ")
 
 try:
