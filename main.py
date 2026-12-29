@@ -1,5 +1,7 @@
 from scanner import scan_ports, format_scan_table
 from validator import input_dan_validasi_ip
+from report import save_history
+
 print("===============================")
 print("      PYTHON PORT SCANNER")
 print("===============================")
@@ -17,5 +19,7 @@ try:
     print("\nHASIL PEMINDAIAN")
     print("-" * 35)
     print(format_scan_table(results))
+    save_history(target, results)
+    print("Riwayat pemindaian berhasil disimpan ke riwayat.txt")
 except ValueError as error:
     print("Input tidak valid:", error)
